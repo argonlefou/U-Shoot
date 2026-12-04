@@ -347,6 +347,10 @@ namespace U_Shoot.Games
             {
                 Apply_OR_ByteMask(_Buttons_CaveAddress + 5, 0x80);
             }
+            else if (e.ButtonName.Equals("START"))
+            {
+                Apply_OR_ByteMask(_Buttons_CaveAddress + 6, 0x80);
+            }
         }
 
         protected override void GameController_OnButtonUp(object sender, VirtualGameControler.ButtonDownEventArgs e)
@@ -358,6 +362,10 @@ namespace U_Shoot.Games
             else if (e.ButtonName.Equals("TEST"))
             {
                 Apply_AND_ByteMask(_Buttons_CaveAddress + 5, 0x7F);
+            }
+            else if (e.ButtonName.Equals("START"))
+            {
+                Apply_AND_ByteMask(_Buttons_CaveAddress + 6, 0x7F);
             }
         }
 
@@ -388,10 +396,15 @@ namespace U_Shoot.Games
                 {
                     Apply_OR_ByteMask(_Buttons_CaveAddress + 6 + (PlayerIndex * 2), 0x02);
                 }
-                else if (e.ButtonName.Equals("START"))
+                else if (e.ButtonName.Equals("GUN BUTTON"))
                 {
-                    Apply_OR_ByteMask(_Buttons_CaveAddress + 6 + (PlayerIndex * 2), 0x80);
+                    Apply_OR_ByteMask(_Buttons_CaveAddress + 6 + (PlayerIndex * 2), 0x02);
                 }
+                else if (e.ButtonName.Equals("ACTION"))
+                {
+                    Apply_OR_ByteMask(_Buttons_CaveAddress + 7 + (PlayerIndex * 2), 0x40);
+                }
+
             }
         }
         protected override void PlayerController_OnButtonUp(object sender, VirtualGameControler.ButtonDownEventArgs e)
@@ -404,10 +417,15 @@ namespace U_Shoot.Games
                 {
                     Apply_AND_ByteMask(_Buttons_CaveAddress + 6 + (PlayerIndex * 2), 0xFD);
                 }
-                else if (e.ButtonName.Equals("START"))
+                else if (e.ButtonName.Equals("GUN BUTTON"))
                 {
-                    Apply_AND_ByteMask(_Buttons_CaveAddress + 6 + (PlayerIndex * 2), 0x7F);
+                    Apply_AND_ByteMask(_Buttons_CaveAddress + 6 + (PlayerIndex * 2), 0xFD);
                 }
+                else if (e.ButtonName.Equals("ACTION"))
+                {
+                    Apply_AND_ByteMask(_Buttons_CaveAddress + 7 + (PlayerIndex * 2), 0xBF);
+                }
+
             }
         }
 

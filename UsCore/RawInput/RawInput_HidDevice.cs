@@ -95,7 +95,7 @@ namespace UsCore.RawInput
 
                 if (!GetButtonCapabilities(_pPreparsedData, _Caps, out _pButtonCaps))
                 {
-                    Logger.WriteLog("[" + this.GetType().Name + "] CCtor() Error: Error: Impossible to get Button Capabilities for device " + _DevicePath);
+                    Logger.WriteLog("[" + this.GetType().Name + "] CCtor() Error: Impossible to get Button Capabilities for device " + _DevicePath);
                     return;
                 }
                 _Hid_NumberofButtons = GetNumberOfHidDeviceButtons(_pPreparsedData, _pButtonCaps);
@@ -106,7 +106,7 @@ namespace UsCore.RawInput
 
                 if (!GetValueCapabilities(_pPreparsedData, _Caps, out _pValueCaps))
                 {
-                    Logger.WriteLog("[" + this.GetType().Name + "] CCtor() Error: Error: Impossible to get Value Capabilities for device " + _DevicePath);
+                    Logger.WriteLog("[" + this.GetType().Name + "] CCtor() Error: Impossible to get Value Capabilities for device " + _DevicePath);
                     return;
                 }
 

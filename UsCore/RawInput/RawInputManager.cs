@@ -82,41 +82,51 @@ namespace UsCore.RawInput
 
                 for (int i = 0; i < deviceCount; i++)
                 {
-                    // On Window 8 64bit when compiling against .Net > 3.5 using .ToInt32 you will generate an arithmetic overflow. Leave as it is for 32bit/64bit applications
-                    RawInputDeviceList rid = (RawInputDeviceList)Marshal.PtrToStructure(new IntPtr((pRawInputDeviceList.ToInt64() + (dwSize * i))), typeof(RawInputDeviceList));
-
-                    foreach (RawInputDeviceType Type in AccecptedDeviceTypes)
+                    try
                     {
-                        if (rid.dwType == Type)
+                        Logger.WriteLog("Creating RawInputDevice " + i.ToString("D2") + "/" + deviceCount.ToString("D2") + "...");
+
+                        // On Window 8 64bit when compiling against .Net > 3.5 using .ToInt32 you will generate an arithmetic overflow. Leave as it is for 32bit/64bit applications
+                        RawInputDeviceList rid = (RawInputDeviceList)Marshal.PtrToStructure(new IntPtr((pRawInputDeviceList.ToInt64() + (dwSize * i))), typeof(RawInputDeviceList));
+
+                        foreach (RawInputDeviceType Type in AccecptedDeviceTypes)
                         {
-                            switch (rid.dwType)
+                            if (rid.dwType == Type)
                             {
-                                case RawInputDeviceType.RIM_TYPEMOUSE:
-                                    {
-                                        RawInput_Mouse Mouse = new RawInput_Mouse(rid.hDevice);
-                                        Result.Add(Mouse);
-                                    }
-                                    break;
-                                case RawInputDeviceType.RIM_TYPEKEYBOARD:
-                                    {
-                                        RawInput_Keyboard Kbd = new RawInput_Keyboard(rid.hDevice);
-                                        Result.Add(Kbd);
-                                    }
-                                    break;
-                                case RawInputDeviceType.RIM_TYPEHID:
-                                    {
-                                        RawInput_HidDevice Hid = new RawInput_HidDevice(rid.hDevice);
-                                        Result.Add(Hid);
-                                    }
-                                    break;
-                                default:
-                                    {
-                                        RawInputController controller = new RawInputController(rid.hDevice, rid.dwType);
-                                        Result.Add(controller);
-                                    }
-                                    break;
+                                switch (rid.dwType)
+                                {
+                                    case RawInputDeviceType.RIM_TYPEMOUSE:
+                                        {
+                                            RawInput_Mouse Mouse = new RawInput_Mouse(rid.hDevice);
+                                            Result.Add(Mouse);
+                                        }
+                                        break;
+                                    case RawInputDeviceType.RIM_TYPEKEYBOARD:
+                                        {
+                                            RawInput_Keyboard Kbd = new RawInput_Keyboard(rid.hDevice);
+                                            Result.Add(Kbd);
+                                        }
+                                        break;
+                                    case RawInputDeviceType.RIM_TYPEHID:
+                                        {
+                                            RawInput_HidDevice Hid = new RawInput_HidDevice(rid.hDevice);
+                                            Result.Add(Hid);
+                                        }
+                                        break;
+                                    default:
+                                        {
+                                            RawInputController controller = new RawInputController(rid.hDevice, rid.dwType);
+                                            Result.Add(controller);
+                                        }
+                                        break;
+                                }
                             }
                         }
+
+                    }
+                    catch (Exception Ex)
+                    {
+                        Logger.WriteLog("Failed to create/add device: " + Ex.Message.ToString());
                     }
                 }
                 Marshal.FreeHGlobal(pRawInputDeviceList);

@@ -102,6 +102,9 @@ namespace U_Shoot.Games
         //DipSwitch : 0x40 or 0x41
         //private byte _DipSwitch_Lang = 0x40;
 
+        //Flag to detect and Memorize reload state with screen borders, to not disable Reload buttons press when moving in-screen
+        private bool[] _AxisPositionReload_Enabled;
+
         public Game_RwTargetBravoJvs(GameConfig Config) : base(Config)
         {
             //Windows name will be LUA file loaded with '/' in path name
@@ -152,6 +155,7 @@ namespace U_Shoot.Games
                 Logger.WriteLog("Extraction complete !");
             }
 
+            _AxisPositionReload_Enabled = new bool[_GameConfig.PlayerCount];
         }
 
         protected override void AttachDebuggerEvents()
@@ -684,9 +688,15 @@ namespace U_Shoot.Games
                 WriteByte(_Axes_CaveAddress + 3 + ((uint)Id * 0x04), bufferY[1]);
 
                 if (X < 5 || X > 1019 || Y < 5 || Y > 1019)
+                {
+                    _AxisPositionReload_Enabled[(uint)Id] = true;
                     Apply_OR_ByteMask(_Buttons_CaveAddress + 1 + ((uint)Id * 2), 0x01);
-                else
+                }
+                else if (_AxisPositionReload_Enabled[(uint)Id])
+                {
+                    _AxisPositionReload_Enabled[(uint)Id] = false;
                     Apply_AND_ByteMask(_Buttons_CaveAddress + 1 + ((uint)Id * 2), 0xFE);
+                }
             }
         }
 

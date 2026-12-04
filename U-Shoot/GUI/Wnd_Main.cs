@@ -22,7 +22,7 @@ namespace U_Shoot
         public Wnd_Main()
         {
             InitializeComponent();
-            this.Text = "U-SHoot GUI v" + System.Reflection.Assembly.GetEntryAssembly().GetName().Version.ToString();
+            this.Text = "U-Shoot GUI v" + System.Reflection.Assembly.GetEntryAssembly().GetName().Version.ToString();
 
             _RunningGames = new List<UShoot_Program>();
 

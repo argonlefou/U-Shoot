@@ -57,6 +57,9 @@ namespace U_Shoot.Games
         private UInt32 _Recoil_Caveaddress;
         #endregion
 
+        //Flag to detect and Memorize reload state with screen borders, to not disable Reload buttons press when moving in-screen
+        private bool[] _AxisPositionReload_Enabled;
+
         public Game_LindberghGhostSquadEvo(GameConfig Config) : base(Config)
         {
             string sLoaderOptions = _GameConfig.GetStringOption(LOADEROPTIONS_OPTION);
@@ -72,6 +75,8 @@ namespace U_Shoot.Games
                 _GameLauncher.RedirectOutputsToNull = true;
                 _GameLauncher.CreateNoWindow = true;
             }
+
+            _AxisPositionReload_Enabled = new bool[_GameConfig.PlayerCount];
         }
 
         protected override void ProcessTimerTick_Unhooked_CheckProc()
@@ -406,9 +411,15 @@ namespace U_Shoot.Games
                 WriteByte(_JvsRawAxes_CaveAddress + 2 + ((uint)Id * 4), (byte)Y);
 
                 if (X < 5 || X > 250 || Y < 5 || Y > 250)
+                {
+                    _AxisPositionReload_Enabled[(uint)Id] = true;
                     Apply_OR_ByteMask(_Buttons_CaveAddress + 6 + ((uint)Id * 2), 0x01);
-                else
+                }
+                else if (_AxisPositionReload_Enabled[(uint)Id])
+                {
+                    _AxisPositionReload_Enabled[(uint)Id] = false;
                     Apply_AND_ByteMask(_Buttons_CaveAddress + 6 + ((uint)Id * 2), 0xFE);
+                }
             }
         }
 

@@ -30,6 +30,8 @@ namespace U_Shoot.Games
         {
             _GameLauncher.Add_CmdLine_Arg(_GameConfig.GetStringOption(PCSX2X6_OPTIONS_OPTION));
             _GameLauncher.Add_CmdLine_Arg(_GameConfig.GetStringOption(ACGAME_PATH_OPTION), true);
+
+            _KnownMd5Prints.Add("pcsx2x6-v0.2.22.exe", "2d96d54db2bacbcd639352e1d06b7dff");
         }
 
         #region Debugger Events
@@ -65,15 +67,15 @@ namespace U_Shoot.Games
             UInt32 FunctionsRva = BitConverter.ToUInt32(Directory, 28);
             UInt32 NamesRva = BitConverter.ToUInt32(Directory, 32);
             UInt32 OrdinalsRva = BitConverter.ToUInt32(Directory, 36);
-            byte[] Names = ReadBytes(GameProcess_ModuleBaseAddress + NamesRva, (Int32)NamesCount * 4);
-            byte[] Ordinals = ReadBytes(GameProcess_ModuleBaseAddress + OrdinalsRva, (Int32)NamesCount * 2);
+            byte[] Names = ReadBytes(GameProcess_ModuleBaseAddress + NamesRva, NamesCount * 4);
+            byte[] Ordinals = ReadBytes(GameProcess_ModuleBaseAddress + OrdinalsRva, NamesCount * 2);
             for (int i = 0; i < NamesCount; i++)
             {
-                byte[] Str = ReadBytes(GameProcess_ModuleBaseAddress + BitConverter.ToUInt32(Names, 4 * i), (Int32)Name.Length + 1);
+                byte[] Str = ReadBytes(GameProcess_ModuleBaseAddress + BitConverter.ToUInt32(Names, 4 * i), Name.Length + 1);
                 if (Encoding.ASCII.GetString(Str, 0, Name.Length) == Name && Str[Name.Length] == 0)
                 {
                     UInt16 Ordinal = BitConverter.ToUInt16(Ordinals, 2 * i);
-                    UInt32 VariableRva = ReadUInt32((IntPtr)(GameProcess_ModuleBaseAddress + FunctionsRva + 4 * (UInt32)Ordinal));
+                    UInt32 VariableRva = ReadUInt32(GameProcess_ModuleBaseAddress + FunctionsRva + 4 * (UInt32)Ordinal);
                     return GameProcess_ModuleBaseAddress + VariableRva;
                 }
             }
