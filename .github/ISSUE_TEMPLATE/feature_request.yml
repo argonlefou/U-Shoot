@@ -1,0 +1,11 @@
+name: Feature request
+description: An idea or a new game to support.
+labels: [Feature]
+body:
+  - type: textarea
+    id: title
+    attributes:
+      label: What would you like?
+      description: Describe the feature and why it would help.
+    validations:
+      required: true
