@@ -1,6 +1,6 @@
 name: Feature request
 description: An idea or a new game to support.
-labels: [Feature]
+labels: [enhancement]
 body:
   - type: textarea
     id: title
