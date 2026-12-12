@@ -149,6 +149,7 @@
     <Compile Include="Games\Game_LindberghLgjsp.cs" />
     <Compile Include="Games\Game_LindberghHotd4.cs" />
     <Compile Include="Games\Game_LindberghHotd4sp.cs" />
+    <Compile Include="Games\Game_LindberghPrimeval.cs" />
     <Compile Include="Games\Game_LindberghRambo.cs" />
     <Compile Include="Games\Game_ArcadepcMechaDino.cs" />
     <Compile Include="Games\Game_ArcadepcMechaTornado.cs" />
@@ -158,6 +159,7 @@
     <Compile Include="Games\Game_Pcsx2x6TimeCrisis3.cs" />
     <Compile Include="Games\Game_Pcsx2x6TimeCrisis4.cs" />
     <Compile Include="Games\Game_Pcsx2x6VampireNight.cs" />
+    <Compile Include="Games\Game_RtBigBuckHdWild.cs" />
     <Compile Include="Games\Game_RtHalo.cs" />
     <Compile Include="Games\Game_RtNerfArcade.cs" />
     <Compile Include="Games\Game_RtWalkingDead.cs" />

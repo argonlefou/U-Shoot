@@ -26,6 +26,11 @@ namespace U_Shoot.Games
             _GameLauncher.OnOutputDebugString += OutputDebugStringEvent;
         }
 
+        protected override void Run_ProcessCreatedMd5Check()
+        {
+            //No need to check the flycast.exe program
+        }
+
         #region Debugger Events
 
         #region EXCEPTION_DEBUG_EVENT

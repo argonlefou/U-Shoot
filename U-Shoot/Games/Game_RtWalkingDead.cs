@@ -160,8 +160,6 @@ namespace U_Shoot.Games
 
         protected override void Apply_LoaderMemoryHack()
         {
-
-
             Logger.WriteLog(MethodBase.GetCurrentMethod().Name + "() complete");
         }
 

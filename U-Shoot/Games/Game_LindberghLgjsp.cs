@@ -18,7 +18,7 @@ namespace U_Shoot.Games
 
         private const string LGJSP_REVA_DESC = "Let's Go Jungle Special (SBNR) (Rev.A)";
 
-        private const string ELFPATH_OPTION = "Game ELF";
+        private const string ELFPATH_OPTION = "Game ELF [lgjsp_app]";
         private const string LOADEROPTIONS_OPTION = "LinuxLoader options";
         private const string TESTMENU_OPTION = "TEST Menu";
 
@@ -62,7 +62,7 @@ namespace U_Shoot.Games
             if (_GameConfig.GetBoolOption(TESTMENU_OPTION))
                 sLoaderOptions = "-t " + sLoaderOptions;
 
-            _GameLauncher.Set_CmdLine_Args("\"" + _GameConfig.GetStringOption(ELFPATH_OPTION + " [lgjsp_app]") + "\" " + sLoaderOptions);
+            _GameLauncher.Set_CmdLine_Args("\"" + _GameConfig.GetStringOption(ELFPATH_OPTION) + "\" " + sLoaderOptions);
 
             _KnownMd5Prints.Add(LGJSP_REVA_DESC, "b95a4cb3fe5a0d3d25484e52e16d2b7a");
 
@@ -91,6 +91,7 @@ namespace U_Shoot.Games
                     return;
                 }
 
+                CheckMd5(_GameConfig.GetStringOption(ELFPATH_OPTION), _KnownMd5Prints);
                 ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
                 Apply_MemoryHacks();
             }
@@ -98,6 +99,12 @@ namespace U_Shoot.Games
             {
                 Logger.WriteLog("Error waiting for the game to be loaded : " + Ex.Message);
             }
+        }
+
+        protected override void Run_ProcessCreatedMd5Check()
+        {
+            //No need to check the linuxloader.exe program
+            //Instead, ROM will be checked once loaded
         }
 
         #region Debugger Events

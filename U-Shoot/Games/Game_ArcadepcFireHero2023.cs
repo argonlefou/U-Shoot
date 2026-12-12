@@ -185,15 +185,25 @@ namespace U_Shoot.Games
             {
                 new SyncBlinkingGameOutput(OutputId.P1_LmpStart, 500),
                 new SyncBlinkingGameOutput(OutputId.P2_LmpStart, 500),
+                new SyncBlinkingGameOutput(OutputId.P3_LmpStart, 500),
+                new SyncBlinkingGameOutput(OutputId.P4_LmpStart, 500),
                 new GameOutput(OutputId.WaterPump),
                 new GameOutput(OutputId.P1_WaterFire),
                 new GameOutput(OutputId.P2_WaterFire),
+                new GameOutput(OutputId.P3_WaterFire),
+                new GameOutput(OutputId.P4_WaterFire),
                 new GameOutput(OutputId.P1_BigGun),
                 new GameOutput(OutputId.P2_BigGun),
+                new GameOutput(OutputId.P3_BigGun),
+                new GameOutput(OutputId.P4_BigGun),
                 new GameOutput(OutputId.P1_GunMotor),
                 new GameOutput(OutputId.P2_GunMotor),
+                new GameOutput(OutputId.P3_GunMotor),
+                new GameOutput(OutputId.P4_GunMotor),
                 new GameOutput(OutputId.P1_Credits),
-                new GameOutput(OutputId.P2_Credits)
+                new GameOutput(OutputId.P2_Credits),
+                new GameOutput(OutputId.P3_Credits),
+                new GameOutput(OutputId.P4_Credits)
             };
         }
 

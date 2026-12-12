@@ -527,8 +527,7 @@ namespace U_Shoot.Games
             Logger.WriteLog(" > Process Handle: 0x" + _Process_Handle.ToString("X8"));
             Logger.WriteLog(" > Process hThread: 0x" + e.CreateProcessInfo.hThread.ToString("X8"));
 
-            CheckExeMd5();
-            ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
+            Run_ProcessCreatedMd5Check();
 
             //Removing the BeingDebugged flag in PED will stop the debigger from receiving initial EXCEPTION BREAKPOINT event
             //To replace this, we will manually place a INT3 breakpoint at program entry address
@@ -880,6 +879,16 @@ namespace U_Shoot.Games
         { }
 
         #region MD5 Verification
+
+        /// <summary>
+        /// Default behaviour on Process Created debug event : check the main exe MD5 and load memory config file
+        /// Can be override when using Emulators where the main exe is not important, and the ROM is the file needed to be checked
+        /// </summary>
+        protected virtual void Run_ProcessCreatedMd5Check()
+        {
+            CheckExeMd5();
+            ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
+        }
 
         /// <summary>
         /// Compute the MD5 hash of the target executable and compare it to the known list of MD5 Hashes

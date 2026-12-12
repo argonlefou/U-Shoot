@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 using UsCore.Config;
 using UsCore.Launcher;
 using UsCore.Logging;
@@ -20,7 +18,7 @@ namespace U_Shoot.Games
 
         private const string GSEVO_DESC = "Ghost Squad Evolution (SBNJ) (Rev.A)";
 
-        private const string ELFPATH_OPTION = "Game ELF";
+        private const string ELFPATH_OPTION = "Game ELF [vsg]";
         private const string LOADEROPTIONS_OPTION = "LinuxLoader options";
         private const string TESTMENU_OPTION = "TEST Menu";
 
@@ -54,7 +52,7 @@ namespace U_Shoot.Games
 
         //Custom Data
         private UInt32 _Damage_CaveAddress;
-        private UInt32 _Recoil_Caveaddress;
+        private UInt32 _Recoil_CaveAddress;
         #endregion
 
         //Flag to detect and Memorize reload state with screen borders, to not disable Reload buttons press when moving in-screen
@@ -66,7 +64,7 @@ namespace U_Shoot.Games
             if (_GameConfig.GetBoolOption(TESTMENU_OPTION))
                 sLoaderOptions = "-t " + sLoaderOptions; 
 
-            _GameLauncher.Set_CmdLine_Args("\"" + _GameConfig.GetStringOption(ELFPATH_OPTION + " [vsg]") + "\" " + sLoaderOptions);
+            _GameLauncher.Set_CmdLine_Args("\"" + _GameConfig.GetStringOption(ELFPATH_OPTION) + "\" " + sLoaderOptions);
 
             _KnownMd5Prints.Add(GSEVO_DESC, "bf8fcf04d6d90f9f5dd33ca76f1b670a");
 
@@ -97,6 +95,7 @@ namespace U_Shoot.Games
                     return;
                 }
 
+                CheckMd5(_GameConfig.GetStringOption(ELFPATH_OPTION), _KnownMd5Prints);
                 ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
                 Apply_MemoryHacks();
             }
@@ -104,6 +103,12 @@ namespace U_Shoot.Games
             {
                 Logger.WriteLog("Error waiting for the game to be loaded : " + Ex.Message);
             }
+        }
+
+        protected override void Run_ProcessCreatedMd5Check()
+        {
+            //No need to check the linuxloader.exe program
+            //Instead, ROM will be checked once loaded
         }
 
         #region Debugger Events
@@ -297,7 +302,7 @@ namespace U_Shoot.Games
         {
             Create_OutputsDataBank();
             _Damage_CaveAddress = OutputsDatabank_Address;
-            _Recoil_Caveaddress = OutputsDatabank_Address + 0x04;
+            _Recoil_CaveAddress = OutputsDatabank_Address + 0x04;
 
             SetHack_Recoil();
             SetHack_Damage();
@@ -318,7 +323,7 @@ namespace U_Shoot.Games
             CaveMemory.Write_StrBytes("8B 44 24 08");
             //add eax,_Recoil_Caveaddress
             CaveMemory.Write_StrBytes("05");
-            CaveMemory.Write_Bytes(BitConverter.GetBytes(_Recoil_Caveaddress));
+            CaveMemory.Write_Bytes(BitConverter.GetBytes(_Recoil_CaveAddress));
             //mov byte ptr [eax],01
             CaveMemory.Write_StrBytes("C6 00 01");
             //pop eax
@@ -525,12 +530,12 @@ namespace U_Shoot.Games
             {
                 _Life[i] = 0;
 
-                UInt32 PlayerState_Address = GameProcess_ModuleBaseAddress + _P1_GameState_Address;
-                UInt32 PlayerLife_Ptr_Address = GameProcess_ModuleBaseAddress + _P1_LifePtr_Address;
+                UInt32 PlayerState_Address = _P1_GameState_Address;
+                UInt32 PlayerLife_Ptr_Address = _P1_LifePtr_Address;
                 if (i == 1)
                 {
-                    PlayerState_Address = GameProcess_ModuleBaseAddress + _P2_GameState_Address;
-                    PlayerLife_Ptr_Address = GameProcess_ModuleBaseAddress + _P2_LifePtr_Address;
+                    PlayerState_Address = _P2_GameState_Address;
+                    PlayerLife_Ptr_Address = _P2_LifePtr_Address;
                 }
 
                 // Checking the Player state to not trigger Damage event during Attract mode:
@@ -545,14 +550,15 @@ namespace U_Shoot.Games
 
                     //[Damaged] custom Output                
                     if (ReadByte(_Damage_CaveAddress + i) == 1)
-                        SetOutputValue(OutputId.P1_Damaged + i, 1);
-
-                    //[Recoil] custom Output
-                    if (ReadByte(_Recoil_Caveaddress + i) == 1)
-                        SetOutputValue(OutputId.P1_CtmRecoil + i, 1);
+                        SetOutputValue(OutputId.P1_Damaged + i, 1);                    
                 }
+
+                //[Recoil] custom Output
+                if (ReadByte(_Recoil_CaveAddress + i) == 1)
+                    SetOutputValue(OutputId.P1_CtmRecoil + i, 1);
+
                 WriteByte(_Damage_CaveAddress + i, 0);
-                WriteByte(_Recoil_Caveaddress + i, 0);
+                WriteByte(_Recoil_CaveAddress + i, 0);
 
                 SetOutputValue(OutputId.P1_Life + i, _Life[0]);
             }

@@ -196,9 +196,9 @@ namespace U_Shoot.Games
             _Outputs = new List<GameOutput>
             {
                 new GameOutput(OutputId.P1_GunRecoil),
-                new GameOutput(OutputId.P1_GunRecoil),
-                new GameOutput(OutputId.P1_GunRecoil),
-                new GameOutput(OutputId.P1_GunRecoil),
+                new GameOutput(OutputId.P2_GunRecoil),
+                new GameOutput(OutputId.P3_GunRecoil),
+                new GameOutput(OutputId.P4_GunRecoil),
                 new SyncBlinkingGameOutput(OutputId.P1_CtmLmpStart, 500),
                 new SyncBlinkingGameOutput(OutputId.P2_CtmLmpStart, 500),
                 new SyncBlinkingGameOutput(OutputId.P3_CtmLmpStart, 500),

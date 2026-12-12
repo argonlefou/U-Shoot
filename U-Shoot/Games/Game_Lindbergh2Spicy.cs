@@ -19,7 +19,7 @@ namespace U_Shoot.Games
         private const string TOOSPICY_GAME_DESC = "2 Spicy (SBMV)";
         private const string TOOSPICY_TEST_DESC = "2 Spicy (SBMV) TEST Menu";
 
-        private const string ELFPATH_OPTION = "Game ELF";
+        private const string ELFPATH_OPTION = "Game ELF [apacheM.elf]";
         private const string LOADEROPTIONS_OPTION = "LinuxLoader options";
         private const string TESTMENU_OPTION = "TEST Menu";
 
@@ -51,7 +51,7 @@ namespace U_Shoot.Games
 
         public Game_Lindbergh2Spicy(GameConfig Config) : base(Config)
         {
-            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION + " [apacheM.elf]");
+            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION);
 
             if (_GameConfig.GetBoolOption(TESTMENU_OPTION))
                 ElfPath = ElfPath.Replace("apacheM.elf", "apachetestM.elf");
@@ -104,6 +104,7 @@ namespace U_Shoot.Games
                     }
                 }
 
+                CheckMd5(_GameConfig.GetStringOption(ELFPATH_OPTION), _KnownMd5Prints);
                 ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
                 Apply_MemoryHacks();
             }
@@ -111,6 +112,12 @@ namespace U_Shoot.Games
             {
                 Logger.WriteLog("Error waiting for the game to be loaded : " + Ex.Message);
             }
+        }
+
+        protected override void Run_ProcessCreatedMd5Check()
+        {
+            //No need to check the linuxloader.exe program
+            //Instead, ROM will be checked once loaded
         }
 
         #region Debugger Events

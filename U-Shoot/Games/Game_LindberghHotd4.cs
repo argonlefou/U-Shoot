@@ -23,7 +23,7 @@ namespace U_Shoot.Games
         private const string HOTD4_REVB_TEST_DESC = "House of The Dead 4 (SBLC) (Rev.B) TEST Menu";
         private const string HOTD4_REVC_TEST_DESC = "House of The Dead 4 (SBLC) (Rev.C) TEST Menu";
 
-        private const string ELFPATH_OPTION = "Game ELF";
+        private const string ELFPATH_OPTION = "Game ELF [hod4M.elf]";
         private const string LOADEROPTIONS_OPTION = "LinuxLoader options";
         private const string TESTMENU_OPTION = "TEST Menu";
 
@@ -55,7 +55,7 @@ namespace U_Shoot.Games
 
         public Game_LindberghHotd4(GameConfig Config) : base(Config)
         {
-            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION + " [hod4M.elf]");
+            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION);
 
             if (_GameConfig.GetBoolOption(TESTMENU_OPTION))
                 ElfPath = ElfPath.Replace("hod4M.elf", "hod4testM.elf");
@@ -131,6 +131,7 @@ namespace U_Shoot.Games
                     }
                 }
 
+                CheckMd5(_GameConfig.GetStringOption(ELFPATH_OPTION), _KnownMd5Prints);
                 ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
                 Apply_MemoryHacks();
             }
@@ -138,6 +139,12 @@ namespace U_Shoot.Games
             {
                 Logger.WriteLog("Error waiting for the game to be loaded : " + Ex.Message);
             }
+        }
+
+        protected override void Run_ProcessCreatedMd5Check()
+        {
+            //No need to check the linuxloader.exe program
+            //Instead, ROM will be checked once loaded
         }
 
         #region Debugger Events
@@ -215,6 +222,14 @@ namespace U_Shoot.Games
             _AdjustedAxes_CaveAddress = InputsDatabank_Address + 0x10;
             _Buttons_CaveAddress = InputsDatabank_Address + 0x20;
             _Coins_CaveAddress = InputsDatabank_Address + 0x28;
+
+            //Gun acceleration analog data. Default is 0x8000 when not moving, then goes up or down according to the acceleration direction for each axis
+            //Not setting these will stop gun shaking from moving
+            //For now on, shaking will be activated by shooting of screen until I find a way to perperly compute it
+            WriteBytes(_JvsRawAxes_CaveAddress + 0x08, new byte[] { 0x80, 0x00 });
+            WriteBytes(_JvsRawAxes_CaveAddress + 0x0A, new byte[] { 0x80, 0x00 });
+            WriteBytes(_JvsRawAxes_CaveAddress + 0x0C, new byte[] { 0x80, 0x00 });
+            WriteBytes(_JvsRawAxes_CaveAddress + 0x0E, new byte[] { 0x80, 0x00 });
 
             SetHack_Axes();
             if (!_GameConfig.GetBoolOption(TESTMENU_OPTION))
@@ -431,8 +446,8 @@ namespace U_Shoot.Games
                 //Nexts channels (Bytes 8-15) have gun acceleration analog data. Default is 0x8000 when not moving, then goes up or down according to the acceleration direction for each axis
                 //Not setting these will stop gun shaking from moving
                 //For now on, shaking will be activated by shooting of screen until I find a way to perperly compute it
-                WriteBytes(_JvsRawAxes_CaveAddress + 0x08 + ((uint)Id * 4), new byte[] { 0x80, 0x00 });
-                WriteBytes(_JvsRawAxes_CaveAddress + 0x0A + ((uint)Id * 4), new byte[] { 0x80, 0x00 });
+                //WriteBytes(_JvsRawAxes_CaveAddress + 0x08 + ((uint)Id * 4), new byte[] { 0x80, 0x00 });
+                //WriteBytes(_JvsRawAxes_CaveAddress + 0x0A + ((uint)Id * 4), new byte[] { 0x80, 0x00 });
 
                 WriteByte(_AdjustedAxes_CaveAddress + ((uint)Id * 2), (byte)X);
                 WriteByte(_AdjustedAxes_CaveAddress + 1 + ((uint)Id * 2), (byte)Y);

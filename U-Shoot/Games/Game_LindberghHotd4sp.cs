@@ -19,7 +19,7 @@ namespace U_Shoot.Games
         private const string HOTD4SP_REVB_GAME_DESC = "House of The Dead 4 Secial (SBLS) (Rev.B)";
         private const string HOTD4SP_REVB_TEST_DESC = "House of The Dead 4 Secial (SBLS) (Rev.B) TEST Menu";
 
-        private const string ELFPATH_OPTION = "Game ELF";
+        private const string ELFPATH_OPTION = "Game ELF [hod4M.elf]";
         private const string LOADEROPTIONS_OPTION = "LinuxLoader options";
         private const string TESTMENU_OPTION = "TEST Menu";
 
@@ -52,7 +52,7 @@ namespace U_Shoot.Games
 
         public Game_LindberghHotd4sp(GameConfig Config) : base(Config)
         {
-            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION + " [hod4M.elf]");
+            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION);
 
             if (_GameConfig.GetBoolOption(TESTMENU_OPTION))
                 ElfPath = ElfPath.Replace("hod4M.elf", "hod4testM.elf");
@@ -105,6 +105,7 @@ namespace U_Shoot.Games
                     }
                 }
 
+                CheckMd5(_GameConfig.GetStringOption(ELFPATH_OPTION), _KnownMd5Prints);
                 ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
                 Apply_MemoryHacks();
             }
@@ -112,6 +113,12 @@ namespace U_Shoot.Games
             {
                 Logger.WriteLog("Error waiting for the game to be loaded : " + Ex.Message);
             }
+        }
+
+        protected override void Run_ProcessCreatedMd5Check()
+        {
+            //No need to check the linuxloader.exe program
+            //Instead, ROM will be checked once loaded
         }
 
         #region Debugger Events
@@ -338,9 +345,6 @@ namespace U_Shoot.Games
             {
                 Apply_OR_ByteMask(_Buttons_CaveAddress + 7, 0x40);
             }
-
-
-
         }
 
         protected override void GameController_OnButtonUp(object sender, VirtualGameControler.ButtonDownEventArgs e)

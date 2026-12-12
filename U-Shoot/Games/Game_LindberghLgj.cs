@@ -19,7 +19,7 @@ namespace U_Shoot.Games
         private const string LGJ_DESC = "Let's Go Jungle (SBLC)";
         private const string LGJ_REVA_DESC = "Let's Go Jungle (SBLC) (Rev.A)";
 
-        private const string ELFPATH_OPTION = "Game ELF";
+        private const string ELFPATH_OPTION = "Game ELF [lgj_final]";
         private const string LOADEROPTIONS_OPTION = "LinuxLoader options";
         private const string TESTMENU_OPTION = "TEST Menu";
 
@@ -64,7 +64,7 @@ namespace U_Shoot.Games
             if (_GameConfig.GetBoolOption(TESTMENU_OPTION))
                 sLoaderOptions = "-t " + sLoaderOptions;
 
-            _GameLauncher.Set_CmdLine_Args("\"" + _GameConfig.GetStringOption(ELFPATH_OPTION + " [lgj_final]") + "\" " + sLoaderOptions);
+            _GameLauncher.Set_CmdLine_Args("\"" + _GameConfig.GetStringOption(ELFPATH_OPTION) + "\" " + sLoaderOptions);
 
             _KnownMd5Prints.Add(LGJ_DESC, "37b0239d4fbc6256c65dd70beb087a34");
             _KnownMd5Prints.Add(LGJ_REVA_DESC, "875486650a16abce5b1901fd319001c0");
@@ -99,6 +99,7 @@ namespace U_Shoot.Games
                     return;
                 }
 
+                CheckMd5(_GameConfig.GetStringOption(ELFPATH_OPTION), _KnownMd5Prints);
                 ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
                 Apply_MemoryHacks();
             }
@@ -106,6 +107,12 @@ namespace U_Shoot.Games
             {
                 Logger.WriteLog("Error waiting for the game to be loaded : " + Ex.Message);
             }
+        }
+
+        protected override void Run_ProcessCreatedMd5Check()
+        {
+            //No need to check the linuxloader.exe program
+            //Instead, ROM will be checked once loaded
         }
 
         #region Debugger Events

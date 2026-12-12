@@ -8,7 +8,6 @@ using UsCore.Logging;
 using UsCore.MameOutput;
 using UsCore.Memory;
 using UsCore.VirtualControllers;
-using static U_Shoot.Games.Game_WndHod3pc;
 
 namespace U_Shoot.Games
 {
@@ -21,7 +20,7 @@ namespace U_Shoot.Games
         private const string RAMBOM_SBQL_DESC = "ramboM.elf (SBQL)";
         private const string RAMBOM_SBSS_DESC = "ramboM.elf (SBSS)";
 
-        private const string ELFPATH_OPTION = "Game ELF";
+        private const string ELFPATH_OPTION = "Game ELF [ramboM.elf]";
         private const string LOADEROPTIONS_OPTION = "LinuxLoader options";
         private const string TESTMENU_OPTION = "TEST Menu";
 
@@ -56,7 +55,7 @@ namespace U_Shoot.Games
             if (_GameConfig.GetBoolOption(TESTMENU_OPTION))
                 sLoaderOptions = "-t " + sLoaderOptions;
 
-            _GameLauncher.Set_CmdLine_Args("\"" + _GameConfig.GetStringOption(ELFPATH_OPTION + " [ramboM.elf]") + "\" " + sLoaderOptions);
+            _GameLauncher.Set_CmdLine_Args("\"" + _GameConfig.GetStringOption(ELFPATH_OPTION) + "\" " + sLoaderOptions);
 
             _KnownMd5Prints.Add(RAMBOD_SBQL_DESC, "cad71f7fa562b285feee195ee1ff32bf");
             _KnownMd5Prints.Add(RAMBOM_SBQL_DESC, "e3ce5cd7aa18be0c0a3b9d6a7928b122");
@@ -97,6 +96,7 @@ namespace U_Shoot.Games
                     return;
                 }
 
+                CheckMd5(_GameConfig.GetStringOption(ELFPATH_OPTION), _KnownMd5Prints);
                 ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
                 Apply_MemoryHacks();
             }
@@ -104,6 +104,12 @@ namespace U_Shoot.Games
             {
                 Logger.WriteLog("Error waiting for the game to be loaded : " + Ex.Message);
             }
+        }
+
+        protected override void Run_ProcessCreatedMd5Check()
+        {
+            //No need to check the linuxloader.exe program
+            //Instead, ROM will be checked once loaded
         }
 
         #region Debugger Events

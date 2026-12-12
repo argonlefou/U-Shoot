@@ -16,7 +16,7 @@ namespace U_Shoot.Games
         protected override string GAMEDATA_FOLDER { get { return @"Lindbergh\hotdex"; } }
         protected override bool PATCH_PEB_DEBUG_FLAG { get { return false; } }
 
-        private const string ELFPATH_OPTION = "Game ELF";
+        private const string ELFPATH_OPTION = "Game ELF [hodexRI.elf]";
         private const string LOADEROPTIONS_OPTION = "LinuxLoader options";
         private const string TESTMENU_OPTION = "TEST Menu";
 
@@ -48,7 +48,7 @@ namespace U_Shoot.Games
 
         public Game_LindberghHotdEx(GameConfig Config) : base(Config)
         {
-            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION + " [hodexRI.elf]");
+            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION);
 
             if (_GameConfig.GetBoolOption(TESTMENU_OPTION))
                 ElfPath = ElfPath.Replace("hodexRI.elf", "hodextestR.elf");
@@ -104,6 +104,7 @@ namespace U_Shoot.Games
                     }
                 }
 
+                CheckMd5(_GameConfig.GetStringOption(ELFPATH_OPTION), _KnownMd5Prints);
                 ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
                 Apply_MemoryHacks();
             }
@@ -111,6 +112,12 @@ namespace U_Shoot.Games
             {
                 Logger.WriteLog("Error waiting for the game to be loaded : " + Ex.Message);
             }
+        }
+
+        protected override void Run_ProcessCreatedMd5Check()
+        {
+            //No need to check the linuxloader.exe program
+            //Instead, ROM will be checked once loaded
         }
 
         #region Debugger Events
