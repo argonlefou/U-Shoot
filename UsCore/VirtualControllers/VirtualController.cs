@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UsCore.Config;
+using UsCore.Logging;
 using UsCore.RawInput;
 
 namespace UsCore.VirtualControllers
@@ -93,12 +94,14 @@ namespace UsCore.VirtualControllers
 
         protected virtual void VirtualButton_OnButtonDown(object sender, VirtualButton.StateChangedEventArgs e)
         {
+            Logger.WriteLog("VirtualController.OnButtonDown(): Player = " + PlayerId + ", Name = " + e.ButtonName);
             if (OnButtonDown != null)
                 OnButtonDown(this, new ButtonDownEventArgs(PlayerId, e.ButtonName));
         }
 
         protected virtual void VirtualButton_OnButtonUp(object sender, VirtualButton.StateChangedEventArgs e)
         {
+            Logger.WriteLog("VirtualController.OnButtonUp(): Player = " + PlayerId + ", Name = " + e.ButtonName);
             if (OnButtonUp != null)
                 OnButtonUp(this, new ButtonDownEventArgs(PlayerId, e.ButtonName));
         }

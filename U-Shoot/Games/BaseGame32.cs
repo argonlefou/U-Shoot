@@ -33,7 +33,7 @@ namespace U_Shoot.Games
                 //Store API call success in a boolean
                 queryStatus = Win32.NtQueryInformationProcess(_Process_Handle, 0, pbi, (uint)Marshal.SizeOf(typeof(Win32.PROCESS_BASIC_INFORMATION)), outLong);
 
-                ////STATUS_SUCCESS = 0, so if API call was successful querySuccess should contain 0 ergo we reverse the check.
+                //STATUS_SUCCESS = 0, so if API call was successful querySuccess should contain 0 ergo we reverse the check.
                 if (queryStatus == 0)
                 {
                     Win32.PROCESS_BASIC_INFORMATION o = Marshal.PtrToStructure<Win32.PROCESS_BASIC_INFORMATION>(pbi);
@@ -49,8 +49,7 @@ namespace U_Shoot.Games
                 //HANDLE should always be in 32Bits range (https://learn.microsoft.com/fr-fr/windows/win32/winprog64/interprocess-communication?redirectedfrom=MSDN)
                 Logger.WriteLog(" > Process Handle: 0x" + _Process_Handle.ToString("X8"));
 
-                CheckExeMd5();
-                ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
+                Run_ProcessCreatedMd5Check();
 
                 //Start the Timer that will either hook an emulator when ROM is loaded, or close the program if the target binary is not running
                 _tProcess.Start();

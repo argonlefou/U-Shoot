@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Text;
-using System.Xml.Linq;
 using UsCore.Config;
 using UsCore.Launcher;
 using UsCore.Logging;
@@ -90,7 +88,6 @@ namespace U_Shoot.Games
         {
             _KnownMd5Prints.Add("Elevator Action Dead Parade 1.03 USA - Original", "59dbaf264bb96323cb3127dee0f809ca");
             _KnownMd5Prints.Add("Elevator Action Dead Parade 1.03 USA - For JConfig", "1bc36915ac4a4658feeca80ca1b6ca10");
-            _GameLauncher.DisableDebugger = true;
         }
 
         protected override void AttachDebuggerEvents()

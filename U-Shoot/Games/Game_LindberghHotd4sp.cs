@@ -67,6 +67,8 @@ namespace U_Shoot.Games
                 _GameLauncher.RedirectOutputsToNull = true;
                 _GameLauncher.CreateNoWindow = true;
             }
+
+            _GameLauncher.DisableDebugger = true;
         }
 
         protected override void ProcessTimerTick_Unhooked_CheckProc()
@@ -120,19 +122,6 @@ namespace U_Shoot.Games
             //No need to check the linuxloader.exe program
             //Instead, ROM will be checked once loaded
         }
-
-        #region Debugger Events
-
-        #region EXCEPTION_DEBUG_EVENT
-
-        protected override void ExceptionEvent(object sender, x86_x64_Debugger.ExceptionDebugEventArgs e)
-        {
-            //No need to to anything here, U-Shoot will have to wait for the ROM to be loaded in memory to apply Memory Hacks
-        }
-
-        #endregion
-
-        #endregion
 
         #region Screen
 
@@ -201,8 +190,8 @@ namespace U_Shoot.Games
             //For now the default calibration is good enough to not use this, and the game still has bugs....be back at it later
             //P1/P2 is not running in that loop (only P1)
             //Did not manage to get P2 playing ?
-            if (!_GameConfig.GetBoolOption(TESTMENU_OPTION))
-                SetHack_AdjustedAxes();
+            //if (!_GameConfig.GetBoolOption(TESTMENU_OPTION))
+            //    SetHack_AdjustedAxes();
             SetHack_Buttons();
             SetHack_Coins();
 

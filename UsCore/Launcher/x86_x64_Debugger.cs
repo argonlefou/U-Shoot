@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -68,6 +69,7 @@ namespace UsCore.Launcher
         private bool _CreateNoWindow = false;
         private bool _DisableDebugger = false;
         private bool _AddEnvironmentVariableBlock = true;
+        private Dictionary<string, string> _EnvironmentVariables = new Dictionary<string, string>();
         //Accessors
         public bool RedirectOutputsToNull
         {
@@ -204,7 +206,7 @@ namespace UsCore.Launcher
             if (_CreateNoWindow)
                 _dwCreationFlags |= Win32.CREATE_NO_WINDOW;
 
-            //Some process will not need the debugger function so let thze process run normally
+            //Some process will not need the debugger function so let the process run normally
             if (_DisableDebugger)
                 _dwCreationFlags &= ~Win32.DEBUG_ONLY_THIS_PROCESS;
 
@@ -537,8 +539,11 @@ namespace UsCore.Launcher
             foreach (DictionaryEntry KvPair in Environment.GetEnvironmentVariables())
                 vars[(string)KvPair.Key] = (string)KvPair.Value;
 
-            if (!vars.ContainsKey("_NO_DEBUG_HEAP"))
-                vars["_NO_DEBUG_HEAP"] = "1";
+            foreach (KeyValuePair<string,string> CustomEnv in _EnvironmentVariables)
+            {
+                if (!vars.ContainsKey(CustomEnv.Key))
+                    vars.Add(CustomEnv.Key, CustomEnv.Value);
+            }
 
             StringBuilder sb = new StringBuilder();
             foreach (var kv in vars)
@@ -546,6 +551,14 @@ namespace UsCore.Launcher
             sb.Append('\0');
 
             return Marshal.StringToHGlobalUni(sb.ToString());
+        }
+        public void AddEnvironmentVariable(string Name, string Value)
+        {
+            _EnvironmentVariables.Add(Name, Value);
+        }
+        public void SetNoDebugHeap_EnvironmentVariable()
+        {
+            AddEnvironmentVariable("_NO_DEBUG_HEAP", "1");
         }
 
         public void StartProcess()

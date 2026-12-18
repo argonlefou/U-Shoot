@@ -3,11 +3,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
-using System.Net;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.RegularExpressions;
 using UsCore.Config;
 using UsCore.Launcher;
 using UsCore.Logging;
@@ -15,6 +13,7 @@ using UsCore.MameOutput;
 using UsCore.Memory;
 using UsCore.RawInput;
 using UsCore.VirtualControllers;
+using static U_Shoot.Games.BaseGame.Win32;
 
 namespace U_Shoot.Games
 {
@@ -1495,6 +1494,27 @@ namespace U_Shoot.Games
             if (!Win32.ReadProcessMemory(_Process_Handle, Address, Buffer, (UIntPtr)Buffer.Length, out bytesRead))
             {
                 Logger.WriteLog("Cannot read memory at address 0x" + Address.ToString("X16"));
+                // Get the last error and display it.
+                int error = Marshal.GetLastWin32Error();
+
+                MEMORY_BASIC_INFORMATION mbi;
+
+                int result = VirtualQueryEx(_Process_Handle, Address, out mbi, (uint)Marshal.SizeOf<MEMORY_BASIC_INFORMATION>());
+
+                if (result == 0)
+                {
+                    Console.WriteLine(
+                        $"VirtualQueryEx failed: 0x{Marshal.GetLastWin32Error():X}");
+                }
+                else
+                {
+                    Console.WriteLine($"BaseAddress: 0x{mbi.BaseAddress.ToInt64():X}");
+                    Console.WriteLine($"RegionSize:  0x{mbi.RegionSize:X}");
+                    Console.WriteLine($"State:       0x{mbi.State:X}");
+                    Console.WriteLine($"Protect:     0x{mbi.Protect:X}");
+                    Console.WriteLine($"Type:        0x{mbi.Type:X}");
+                }
+
             }
             return Buffer;
         }
