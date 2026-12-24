@@ -110,7 +110,7 @@ namespace UsCore.Memory
             return Write_Bytes(Buffer.ToArray());
         }
 
-        //jng [Address]
+        //jg [Address]
         public bool Write_jg(UInt32 Address)
         {
             UInt32 iCaveAddress = CaveAddress;
@@ -124,18 +124,21 @@ namespace UsCore.Memory
             return Write_Bytes(Buffer.ToArray());
         }
 
-        ////jng [Address]
-        //public bool Write_ja(UInt32 Address)
-        //{
-        //    UInt32 JmpAddress = Address - (_Cave_Address + _CaveOffset) - 6;
-        //    List<Byte> Buffer = new List<byte>();
-        //    Buffer.Add(0x0F);
-        //    Buffer.Add(0x87);
-        //    Buffer.AddRange(BitConverter.GetBytes(JmpAddress));
-        //    return Write_Bytes(Buffer.ToArray());
-        //}
+        //ja [Address]
+        public bool Write_ja(UInt32 Address)
+        {
+            UInt32 iCaveAddress = CaveAddress;
+            UInt32 JmpAddress = Address - (iCaveAddress + (UInt32)_CaveOffset) - 6;
+            List<Byte> Buffer = new List<byte>()
+            {
+                0x0F,
+                0x87,
+            };
+            Buffer.AddRange(BitConverter.GetBytes(JmpAddress));
+            return Write_Bytes(Buffer.ToArray());
+        }
 
-        //jnl [Address]
+        //jl [Address]
         public bool Write_jl(UInt32 Address)
         {
             UInt32 iCaveAddress = CaveAddress;

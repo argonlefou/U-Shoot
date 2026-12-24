@@ -196,6 +196,9 @@
   <data name="DEFAULT_LINUXLOADER_PATH_OPTION" xml:space="preserve">
     <value>LinuxLoaderPath</value>
   </data>
+  <data name="DEFAULT_LINUXLOADER_RAWTHRILLS_PATH_OPTION" xml:space="preserve">
+    <value>LinuxLoaderRawThrillsPath</value>
+  </data>
   <data name="DEFAULT_PCSX2X6EMULATOR_PATH_OPTION" xml:space="preserve">
     <value>Pcsx2x6EmulatorPath</value>
   </data>

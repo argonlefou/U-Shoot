@@ -16,6 +16,7 @@ namespace U_Shoot.GUI
         {
             Txt_Flycast.Text = ProgramConfig.GetInstance().GetStringOption(Properties.Resources.DEFAULT_FLYCAST_PATH_OPTION);
             Txt_LinuxLoader.Text = ProgramConfig.GetInstance().GetStringOption(Properties.Resources.DEFAULT_LINUXLOADER_PATH_OPTION);
+            Txt_LinuxLoaderRT.Text = ProgramConfig.GetInstance().GetStringOption(Properties.Resources.DEFAULT_LINUXLOADER_RAWTHRILLS_PATH_OPTION);
             Txt_Pcsx6x6Emulator.Text = ProgramConfig.GetInstance().GetStringOption(Properties.Resources.DEFAULT_PCSX2X6EMULATOR_PATH_OPTION);
             Txt_Rpcs3Emulator.Text = ProgramConfig.GetInstance().GetStringOption(Properties.Resources.DEFAULT_RPCS3EMULATOR_PATH_OPTION);
         }
@@ -33,6 +34,14 @@ namespace U_Shoot.GUI
             if (OpenFileDialog("linuxloader.exe") == DialogResult.OK)
             {
                 Txt_LinuxLoader.Text = openFileDialog1.FileName;
+            }
+        }
+
+        private void Btn_LinuxLoaderRT_Click(object sender, EventArgs e)
+        {
+            if (OpenFileDialog("linuxloader.exe") == DialogResult.OK)
+            {
+                Txt_LinuxLoaderRT.Text = openFileDialog1.FileName;
             }
         }
 
@@ -73,6 +82,7 @@ namespace U_Shoot.GUI
         {
             ProgramConfig.GetInstance().SetTextOption(Properties.Resources.DEFAULT_FLYCAST_PATH_OPTION, Txt_Flycast.Text);
             ProgramConfig.GetInstance().SetTextOption(Properties.Resources.DEFAULT_LINUXLOADER_PATH_OPTION, Txt_LinuxLoader.Text);
+            ProgramConfig.GetInstance().SetTextOption(Properties.Resources.DEFAULT_LINUXLOADER_RAWTHRILLS_PATH_OPTION, Txt_LinuxLoaderRT.Text);
             ProgramConfig.GetInstance().SetTextOption(Properties.Resources.DEFAULT_PCSX2X6EMULATOR_PATH_OPTION, Txt_Pcsx6x6Emulator.Text);
             ProgramConfig.GetInstance().SetTextOption(Properties.Resources.DEFAULT_RPCS3EMULATOR_PATH_OPTION, Txt_Rpcs3Emulator.Text);
 
@@ -81,7 +91,5 @@ namespace U_Shoot.GUI
 
             DialogResult = DialogResult.OK;
         }
-
-        
     }
 }

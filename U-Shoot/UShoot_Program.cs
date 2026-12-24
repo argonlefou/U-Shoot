@@ -82,6 +82,7 @@ namespace U_Shoot
                 {
                     case "Flycast": DefaultPath = ProgramConfig.GetInstance().GetStringOption(Properties.Resources.DEFAULT_FLYCAST_PATH_OPTION); break;
                     case "Lindbergh": DefaultPath = ProgramConfig.GetInstance().GetStringOption(Properties.Resources.DEFAULT_LINUXLOADER_PATH_OPTION); break;
+                    case "Raw Thrills": DefaultPath = ProgramConfig.GetInstance().GetStringOption(Properties.Resources.DEFAULT_LINUXLOADER_RAWTHRILLS_PATH_OPTION); break;
                     case "System 2X6": DefaultPath = ProgramConfig.GetInstance().GetStringOption(Properties.Resources.DEFAULT_PCSX2X6EMULATOR_PATH_OPTION); break;
                     case "System 357": DefaultPath = ProgramConfig.GetInstance().GetStringOption(Properties.Resources.DEFAULT_RPCS3EMULATOR_PATH_OPTION); break;
                     default: break;

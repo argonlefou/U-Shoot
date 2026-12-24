@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using UsCore.Config;
@@ -50,13 +51,12 @@ namespace U_Shoot.Games
         #endregion
 
         public Game_RtBigBuckHdWild(GameConfig Config) : base(Config)
-        {
-            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION);
-
-            _GameLauncher.Set_CmdLine_Args("\"" + ElfPath + "\" " + _GameConfig.GetStringOption(LOADEROPTIONS_OPTION));
-
+        {            
             _KnownMd5Prints.Add(BBHDW_829_DESC, "31afe37c40250bcd2df9bacdaa2b651f"); 
             _KnownMd5Prints.Add(BBHDW_840_DESC, "bc9d7347603f53e57bfd09e4b0fdbb3c");
+
+            string GamePath = Path.GetDirectoryName(_GameConfig.GetStringOption(ELFPATH_OPTION));
+            _GameLauncher.Set_CmdLine_Args("-g \"" + GamePath + "\" " + _GameConfig.GetStringOption(LOADEROPTIONS_OPTION));
 
             if (_GameConfig.HideConsole)
             {

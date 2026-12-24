@@ -48,6 +48,10 @@
             this.Txt_Pcsx6x6Emulator = new System.Windows.Forms.TextBox();
             this.Btn_Pcsx2x6Emulator = new System.Windows.Forms.Button();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
+            this.groupBox5 = new System.Windows.Forms.GroupBox();
+            this.Txt_LinuxLoaderRT = new System.Windows.Forms.TextBox();
+            this.Btn_LinuxLoaderRT = new System.Windows.Forms.Button();
+            this.pictureBox5 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.groupBox1.SuspendLayout();
@@ -56,6 +60,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             this.groupBox3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
+            this.groupBox5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             this.SuspendLayout();
             // 
             // Btn_Flycast
@@ -126,7 +132,7 @@
             this.groupBox2.Size = new System.Drawing.Size(422, 54);
             this.groupBox2.TabIndex = 11;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Linux-Loader :";
+            this.groupBox2.Text = "Linux-Loader ( Official version for \'Lindbergh\' games ) :";
             // 
             // Txt_LinuxLoader
             // 
@@ -156,7 +162,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.Btn_Save.BackgroundImage = global::U_Shoot.Properties.Resources.Save_32px;
             this.Btn_Save.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.Btn_Save.Location = new System.Drawing.Point(12, 307);
+            this.Btn_Save.Location = new System.Drawing.Point(12, 351);
             this.Btn_Save.Margin = new System.Windows.Forms.Padding(2);
             this.Btn_Save.Name = "Btn_Save";
             this.Btn_Save.Size = new System.Drawing.Size(422, 36);
@@ -175,7 +181,7 @@
             this.groupBox4.Controls.Add(this.Txt_Rpcs3Emulator);
             this.groupBox4.Controls.Add(this.Btn_Rpcs3Emulator);
             this.groupBox4.Controls.Add(this.pictureBox4);
-            this.groupBox4.Location = new System.Drawing.Point(12, 192);
+            this.groupBox4.Location = new System.Drawing.Point(12, 252);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(422, 54);
             this.groupBox4.TabIndex = 20;
@@ -221,7 +227,7 @@
             this.groupBox3.Controls.Add(this.Txt_Pcsx6x6Emulator);
             this.groupBox3.Controls.Add(this.Btn_Pcsx2x6Emulator);
             this.groupBox3.Controls.Add(this.pictureBox3);
-            this.groupBox3.Location = new System.Drawing.Point(12, 132);
+            this.groupBox3.Location = new System.Drawing.Point(12, 192);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(422, 54);
             this.groupBox3.TabIndex = 21;
@@ -260,11 +266,58 @@
             this.pictureBox3.TabIndex = 19;
             this.pictureBox3.TabStop = false;
             // 
+            // groupBox5
+            // 
+            this.groupBox5.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBox5.Controls.Add(this.Txt_LinuxLoaderRT);
+            this.groupBox5.Controls.Add(this.Btn_LinuxLoaderRT);
+            this.groupBox5.Controls.Add(this.pictureBox5);
+            this.groupBox5.Location = new System.Drawing.Point(12, 132);
+            this.groupBox5.Name = "groupBox5";
+            this.groupBox5.Size = new System.Drawing.Size(422, 54);
+            this.groupBox5.TabIndex = 18;
+            this.groupBox5.TabStop = false;
+            this.groupBox5.Text = "Linux-Loader ( for \'Raw Thrills\' games ) :";
+            // 
+            // Txt_LinuxLoaderRT
+            // 
+            this.Txt_LinuxLoaderRT.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.Txt_LinuxLoaderRT.Location = new System.Drawing.Point(32, 20);
+            this.Txt_LinuxLoaderRT.Name = "Txt_LinuxLoaderRT";
+            this.Txt_LinuxLoaderRT.Size = new System.Drawing.Size(355, 20);
+            this.Txt_LinuxLoaderRT.TabIndex = 4;
+            // 
+            // Btn_LinuxLoaderRT
+            // 
+            this.Btn_LinuxLoaderRT.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.Btn_LinuxLoaderRT.Location = new System.Drawing.Point(392, 18);
+            this.Btn_LinuxLoaderRT.Margin = new System.Windows.Forms.Padding(2);
+            this.Btn_LinuxLoaderRT.Name = "Btn_LinuxLoaderRT";
+            this.Btn_LinuxLoaderRT.Size = new System.Drawing.Size(25, 22);
+            this.Btn_LinuxLoaderRT.TabIndex = 5;
+            this.Btn_LinuxLoaderRT.Text = "...";
+            this.Btn_LinuxLoaderRT.UseVisualStyleBackColor = true;
+            this.Btn_LinuxLoaderRT.Click += new System.EventHandler(this.Btn_LinuxLoaderRT_Click);
+            // 
+            // pictureBox5
+            // 
+            this.pictureBox5.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pictureBox5.BackgroundImage")));
+            this.pictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.pictureBox5.Location = new System.Drawing.Point(6, 20);
+            this.pictureBox5.Name = "pictureBox5";
+            this.pictureBox5.Size = new System.Drawing.Size(20, 20);
+            this.pictureBox5.TabIndex = 17;
+            this.pictureBox5.TabStop = false;
+            // 
             // Wnd_DefaultPath
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(446, 354);
+            this.ClientSize = new System.Drawing.Size(446, 398);
+            this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox4);
             this.Controls.Add(this.Btn_Save);
@@ -291,6 +344,9 @@
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
+            this.groupBox5.ResumeLayout(false);
+            this.groupBox5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -315,5 +371,9 @@
         private System.Windows.Forms.TextBox Txt_Pcsx6x6Emulator;
         private System.Windows.Forms.Button Btn_Pcsx2x6Emulator;
         private System.Windows.Forms.PictureBox pictureBox3;
+        private System.Windows.Forms.GroupBox groupBox5;
+        private System.Windows.Forms.TextBox Txt_LinuxLoaderRT;
+        private System.Windows.Forms.Button Btn_LinuxLoaderRT;
+        private System.Windows.Forms.PictureBox pictureBox5;
     }
 }

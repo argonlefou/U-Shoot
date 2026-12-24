@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using UsCore.Config;
-using UsCore.Launcher;
 using UsCore.Logging;
 using UsCore.MameOutput;
 using UsCore.Memory;
@@ -14,10 +14,13 @@ namespace U_Shoot.Games
 {
     public class Game_RtHalo : BaseGame64
     {
-        protected override bool PATCH_PEB_DEBUG_FLAG { get { return false; } }        
+        protected override bool PATCH_PEB_DEBUG_FLAG { get { return false; } }
 
-        private const string ELFPATH_OPTION = "Game ELF";
+        private const string HALO_311_DESC = "Halo Fireteam Raven - v3.11";
+
+        private const string ELFPATH_OPTION = "Game ELF [game]";
         private const string LOADEROPTIONS_OPTION = "LinuxLoader options";
+        private const string CABINETTYPE_OPTION = "Cabinet Type";
 
         #region LOADER MEMORY ADDRESSES                
         //Check instruction for game loaded
@@ -47,14 +50,76 @@ namespace U_Shoot.Games
         private UInt64 _DamageStatus_CaveAddress = 0;
         #endregion
 
+        private Dictionary<string, int> _ButtonsMap;
+        private Dictionary<string, int> _SuperDeluxe_ButtonsMap = new Dictionary<string, int>()
+        {
+            { "P1 START",   0x00 },
+            { "P2 START",   0x01 },
+            { "P3 START",   0x04 },
+            { "P4 START",   0x05 },
+            { "P1 TRIGGER", 0x10 },
+            { "P1 RELOAD",  0x11 },
+            { "P1 GRENADE", 0x12 },
+            { "P1 COIN",    0x08 },
+            { "P2 COIN",    0x0A },
+            { "P3 COIN",    0x0C },
+            { "P4 COIN",    0x0D },
+            { "P2 TRIGGER", 0x18 },
+            { "P2 RELOAD",  0x19 },
+            { "P2 GRENADE", 0x1A },
+            { "P3 TRIGGER", 0x20 },
+            { "P3 RELOAD",  0x21 },
+            { "P3 GRENADE", 0x22 },
+            { "P4 TRIGGER", 0x28 },
+            { "P4 RELOAD",  0x29 },
+            { "P4 GRENADE", 0x2A },
+            { "TEST",       0x3B },
+            { "SERVICE",    0x3C },
+            { "VOLUME UP",  0x3F },
+            { "VOLUME DOWN",0x42 }
+        };
+        private Dictionary<string, int> _StandardTethered_ButtonsMap = new Dictionary<string, int>()
+        {
+            { "P1 START",   0x00 },
+            { "P2 START",   0x01 },
+            { "P1 TRIGGER", 0x06 },
+            { "P1 RELOAD",  0x07 },
+            { "P1 GRENADE", 0x08 },
+            { "P2 TRIGGER", 0x0E },
+            { "P2 RELOAD",  0x0F },
+            { "P2 GRENADE", 0x10 },
+            { "P1 COIN",    0x14 },
+            { "P2 COIN",    0x15 },
+            { "TEST",       0x17 },
+            { "SERVICE",    0x1A },
+            { "VOLUME UP",  0x1C },
+            { "VOLUME DOWN",0x1D }
+        };
+        private Dictionary<string, int> _StandardMounted_ButtonsMap = new Dictionary<string, int>()
+        {
+            { "P1 START",   0x00 },
+            { "P2 START",   0x01 },
+            { "P1 TRIGGER", 0x09 },
+            { "P1 GRENADE", 0x0A },
+            { "P1 RELOAD",  0x0B },            
+            { "P2 TRIGGER", 0x11 },
+            { "P2 GRENADE", 0x12 },
+            { "P2 RELOAD",  0x13 },            
+            { "P1 COIN",    0x14 },
+            { "P2 COIN",    0x16 },
+            { "TEST",       0x17 },
+            { "SERVICE",    0x1A },
+            { "VOLUME UP",  0x1C },
+            { "VOLUME DOWN",0x1F }
+        };
+
+
         public Game_RtHalo(GameConfig Config) : base(Config)
         {
-            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION + " [game]");
-            string LibStdCpp_Path = Path.Combine(Path.GetDirectoryName(_GameConfig.TargetPath), "libs", "libstdc++.so.6.0.25");
+            _KnownMd5Prints.Add(HALO_311_DESC, "279f21163f0c3832d4d180b5e2671b58");
 
-            _GameLauncher.Set_CmdLine_Args("--run \"" + ElfPath + "\"" + " \"" + LibStdCpp_Path + "\" " + _GameConfig.GetStringOption(LOADEROPTIONS_OPTION));
-
-            _KnownMd5Prints.Add("Halo Fireteam Raven - v3.11", "279f21163f0c3832d4d180b5e2671b58");
+            string GamePath = Path.GetDirectoryName(_GameConfig.GetStringOption(ELFPATH_OPTION));
+            _GameLauncher.Set_CmdLine_Args("-g \"" + GamePath + "\" " + _GameConfig.GetStringOption(LOADEROPTIONS_OPTION));
 
             if (_GameConfig.HideConsole)
             {
@@ -62,29 +127,70 @@ namespace U_Shoot.Games
                 _GameLauncher.CreateNoWindow = true;
             }
 
-            //If the runner Cmd window is visible, it contains HALO in it (because of game opath in Title) and can be wrongly used
+            string strCabinetType = "3";
+            _ButtonsMap = _SuperDeluxe_ButtonsMap;
+            if (string.Equals(_GameConfig.GetStringOption(CABINETTYPE_OPTION), "SUPER DELUXE TETHERED", StringComparison.OrdinalIgnoreCase))
+                strCabinetType = "3";
+            else if (string.Equals(_GameConfig.GetStringOption(CABINETTYPE_OPTION), "STANDARD MOUNTED", StringComparison.OrdinalIgnoreCase))
+            {
+                strCabinetType = "4";
+                _ButtonsMap = _StandardMounted_ButtonsMap;
+            }
+            else if (string.Equals(_GameConfig.GetStringOption(CABINETTYPE_OPTION), "STANDARD TETHERED", StringComparison.OrdinalIgnoreCase))
+            {
+                strCabinetType = "8";
+                _ButtonsMap = _StandardTethered_ButtonsMap;
+            }
+            else if (string.Equals(_GameConfig.GetStringOption(CABINETTYPE_OPTION), "DUAL-SCREEN MOUNTED", StringComparison.OrdinalIgnoreCase))
+            {
+                strCabinetType = "9";
+            }
+            _GameLauncher.AddEnvironmentVariable("HALO_CABINET_TYPE", strCabinetType);
+            
+            //If the runner Cmd window is visible, it contains HALO in it (because of game path in Title) and can be wrongly used
             //Ensuring the window starts with HALO (game window)
             _WindowTitleFilterMode = WindowTitleFilter.StartWith;
+
+            _GameLauncher.DisableDebugger = true;
+        }
+
+        protected override void ProcessCreated(object sender, EventArgs e)
+        {
+            //Looks like linuxloader64.exe is creating a second process to handle the game memory
+            //So at creation, just running the timer to check for the good process and hook to it
+            _tProcess.Start();
         }
 
         protected override void ProcessTimerTick_Unhooked_CheckProc()
         {
             try
             {
-                //To make sure LinuxLoader has loaded the rom entirely, we're looking for some random instruction to be present in memory before starting
-                byte[] buffer = ReadBytes(_GameLoaded_Check_Address, 3);
-                if (buffer.SequenceEqual(new byte[] { 0x8B, 0x40, 0x50 }))
+                //Need to find the good process amongst the 2 running....
+                foreach (Process p in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(_GameConfig.TargetPath)))
                 {
-                    Logger.WriteLog("Halo Fireteam Raven - v3.11");
-                }
-                else
-                {
-                    Logger.WriteLog("Game not Loaded, waiting...");
-                    return;
+                    _Process = p;
+                    _Process_Handle = p.Handle;
+                    _Process_MemoryBaseAddress = p.MainModule.BaseAddress;
+
+                    if (GameProcess_ModuleBaseAddress != 0)
+                    {
+                        //To make sure LinuxLoader has loaded the rom entirely, we're looking for some random instruction to be present in memory before starting
+                        byte[] Buffer = ReadBytes(_GameLoaded_Check_Address, 3);
+                        if (Buffer.SequenceEqual(new byte[] { 0x8B, 0x40, 0x50 }))
+                        {
+                            Logger.WriteLog(HALO_311_DESC + " binary detected");
+                            _TargetProcess_Md5Hash = _KnownMd5Prints[HALO_311_DESC];
+
+                            CheckMd5(_GameConfig.GetStringOption(ELFPATH_OPTION), _KnownMd5Prints);
+                            ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
+                            Apply_MemoryHacks();
+
+                            break;
+                        }
+                    }
                 }
 
-                ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
-                Apply_MemoryHacks();
+                Logger.WriteLog("Game not Loaded, waiting...");
             }
             catch (Exception Ex)
             {
@@ -92,18 +198,11 @@ namespace U_Shoot.Games
             }
         }
 
-        #region Debugger Events
-
-        #region EXCEPTION_DEBUG_EVENT
-
-        protected override void ExceptionEvent(object sender, x86_x64_Debugger.ExceptionDebugEventArgs e)
+        protected override void Run_ProcessCreatedMd5Check()
         {
-            //No need to to anything here, U-Shoot will have to wait for the ROM to be loaded in memory to apply Memory Hacks
+            //No need to check the linuxloader.exe program
+            //Instead, ROM will be checked once loaded
         }
-
-        #endregion      
-
-        #endregion
 
         #region Screen
 
@@ -236,6 +335,8 @@ namespace U_Shoot.Games
         /// <summary>
         /// Halo-Loader handles the inputs and sets memory values that are used by the game to detect button states.
         /// Inserting a custom-buttons-buffer to create similar key press data (increasing a byte each frame the key is pressed) to replace the original ones
+        /// 
+        /// Targetting only gun buttons as these inputs will not be detected in TEST menu, and replacing all buttons would make it impossible to navigate into it
         /// </summary>
         private void SetHack_Buttons()
         {
@@ -246,15 +347,39 @@ namespace U_Shoot.Games
             //CaveMemory.Write_StrBytes("EB 60");
 
             /*** That check only applies the hack for Player Guns Buttons ***/
-            //cmp r14,10
-            CaveMemory.Write_StrBytes("49 83 FE 10");
-            //jb OriginalCode
-            CaveMemory.Write_StrBytes("72 5A");
-            //cmp r14,2A
-            CaveMemory.Write_StrBytes("49 83 FE 2A");
-            //ja OriginalCode
-            CaveMemory.Write_StrBytes("77 54");
-
+            if (string.Equals(_GameConfig.GetStringOption(CABINETTYPE_OPTION), "SUPER DELUXE TETHERED", StringComparison.OrdinalIgnoreCase))
+            {
+                //cmp r14,10
+                CaveMemory.Write_StrBytes("49 83 FE 10");
+                //jb OriginalCode
+                CaveMemory.Write_StrBytes("72 5A");
+                //cmp r14,2A
+                CaveMemory.Write_StrBytes("49 83 FE 2A");
+                //ja OriginalCode
+                CaveMemory.Write_StrBytes("77 54");
+            }
+            else if (string.Equals(_GameConfig.GetStringOption(CABINETTYPE_OPTION), "STANDARD MOUNTED", StringComparison.OrdinalIgnoreCase))
+            {
+                //cmp r14,09
+                CaveMemory.Write_StrBytes("49 83 FE 09");
+                //jb OriginalCode
+                CaveMemory.Write_StrBytes("72 5A");
+                //cmp r14,13
+                CaveMemory.Write_StrBytes("49 83 FE 13");
+                //ja OriginalCode
+                CaveMemory.Write_StrBytes("77 54");
+            }
+            else if (string.Equals(_GameConfig.GetStringOption(CABINETTYPE_OPTION), "STANDARD TETHERED", StringComparison.OrdinalIgnoreCase))
+            {
+                //cmp r14,06
+                CaveMemory.Write_StrBytes("49 83 FE 06");
+                //jb OriginalCode
+                CaveMemory.Write_StrBytes("72 5A");
+                //cmp r14,14
+                CaveMemory.Write_StrBytes("49 83 FE 13");
+                //ja OriginalCode
+                CaveMemory.Write_StrBytes("77 54");
+            }
 
             //mov r10,0000000000000010
             CaveMemory.Write_StrBytes("49 BA 10 00 00 00 00 00 00 00");
@@ -454,18 +579,19 @@ namespace U_Shoot.Games
             if (e.Id != PlayerID.None)
             {
                 UInt32 PlayerIndex = (UInt32)e.Id;
+                string MapButtonName = "P" + (PlayerIndex + 1).ToString() + " " + e.ButtonName;
 
                 if (e.ButtonName.Equals("TRIGGER"))
                 {
-                    Set_InputSlot_State(0x10 + 8 * (int)PlayerIndex, 1);
+                    Set_InputSlot_State(_ButtonsMap[MapButtonName], 1);
                 }
                 else if (e.ButtonName.Equals("RELOAD"))
                 {
-                    Set_InputSlot_State(0x11 + 8 * (int)PlayerIndex, 1);
+                    Set_InputSlot_State(_ButtonsMap[MapButtonName], 1);
                 }
                 else if (e.ButtonName.Equals("GRENADE"))
                 {
-                    Set_InputSlot_State(0x12 + 8 * (int)PlayerIndex, 1);
+                    Set_InputSlot_State(_ButtonsMap[MapButtonName], 1);
                 }
                 else if (e.ButtonName.Equals("START"))
                 {
@@ -494,18 +620,19 @@ namespace U_Shoot.Games
             if (e.Id != PlayerID.None)
             {
                 UInt32 PlayerIndex = (UInt32)e.Id;
+                string MapButtonName = "P" + (PlayerIndex + 1).ToString() + " " + e.ButtonName;
 
                 if (e.ButtonName.Equals("TRIGGER"))
                 {
-                    Set_InputSlot_State(0x10 + 8 * (int)PlayerIndex, 0);
+                    Set_InputSlot_State(_ButtonsMap[MapButtonName], 0);
                 }
                 else if (e.ButtonName.Equals("RELOAD"))
                 {
-                    Set_InputSlot_State(0x11 + 8 * (int)PlayerIndex, 0);
+                    Set_InputSlot_State(_ButtonsMap[MapButtonName], 0);
                 }
                 else if (e.ButtonName.Equals("GRENADE"))
                 {
-                    Set_InputSlot_State(0x12 + 8 * (int)PlayerIndex, 0);
+                    Set_InputSlot_State(_ButtonsMap[MapButtonName], 0);
                 }
                 else if (e.ButtonName.Equals("START"))
                 {

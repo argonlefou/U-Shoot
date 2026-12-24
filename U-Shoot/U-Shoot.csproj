@@ -134,6 +134,7 @@
     <Compile Include="Games\Game_ArcadepcWisdomZombies.cs" />
     <Compile Include="Games\Game_ArcadepcWws.cs" />
     <Compile Include="Games\Game_ArcadepcTombRaider.cs" />
+    <Compile Include="Games\Game_RtAliensArmageddon.cs" />
     <Compile Include="Games\Game_RtBigBuckReloaded.cs" />
     <Compile Include="Games\Game_Es4PointBlankX.cs" />
     <Compile Include="Games\Game_Flycast.cs" />
@@ -163,7 +164,10 @@
     <Compile Include="Games\Game_RtBigBuckHdWild.cs" />
     <Compile Include="Games\Game_RtBigBuckWorld.cs" />
     <Compile Include="Games\Game_RtHalo.cs" />
+    <Compile Include="Games\Game_RtJurassicPark.cs" />
     <Compile Include="Games\Game_RtNerfArcade.cs" />
+    <Compile Include="Games\Game_RtTargetTerrorGold.cs" />
+    <Compile Include="Games\Game_RtTerminator.cs" />
     <Compile Include="Games\Game_RtWalkingDead.cs" />
     <Compile Include="Games\Game_RwDreamRaiders.cs" />
     <Compile Include="Games\Game_RwGoldenGun.cs" />

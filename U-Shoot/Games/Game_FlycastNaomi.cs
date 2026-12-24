@@ -296,7 +296,7 @@ namespace U_Shoot.Games
                 _Ammo[1] = ReadByte(P2_Status_Address + 0x20);
 
                 //Custom Recoil
-                if (_Ammo[1] < _LastAmmo[0])
+                if (_Ammo[1] < _LastAmmo[1])
                     SetOutputValue(OutputId.P2_CtmRecoil, 1);
 
                 //[Damaged] custom Output                
@@ -360,7 +360,7 @@ namespace U_Shoot.Games
                 _Ammo[1] = ReadByte(P2_Status_Address + 0x20);
 
                 //Custom Recoil
-                if (_Ammo[1] < _LastAmmo[0])
+                if (_Ammo[1] < _LastAmmo[1])
                     SetOutputValue(OutputId.P2_CtmRecoil, 1);
 
                 //[Damaged] custom Output                

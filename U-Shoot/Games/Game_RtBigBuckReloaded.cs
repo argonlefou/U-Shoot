@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using UsCore.Config;
@@ -50,9 +51,8 @@ namespace U_Shoot.Games
         {
             _KnownMd5Prints.Add(BBR_1022US_DESC, "daa68776c21fda0fdaff28567db7e81b");
 
-            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION);
-
-            _GameLauncher.Set_CmdLine_Args("\"" + ElfPath + "\" " + _GameConfig.GetStringOption(LOADEROPTIONS_OPTION));
+            string GamePath = Path.GetDirectoryName(_GameConfig.GetStringOption(ELFPATH_OPTION));
+            _GameLauncher.Set_CmdLine_Args("-g \"" + GamePath + "\" " + _GameConfig.GetStringOption(LOADEROPTIONS_OPTION));
 
             if (_GameConfig.HideConsole)
             {
@@ -255,10 +255,6 @@ namespace U_Shoot.Games
             Create_OutputsDataBank();
             _RecoilStatus_CaveAddress = OutputsDatabank_Address;
             _DamageStatus_CaveAddress = OutputsDatabank_Address + 4;
-
-            ////Game is checking something (returning wrong) and sets an error value instead of storing Lamps float values
-            ////Patching it so that we can read the Lamps values later
-            //WriteByte(_Lamps_Patch_Address, 0xEB);
 
             SetHack_Damage();
             SetHack_Recoil1();

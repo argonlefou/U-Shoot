@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using UsCore.Config;
@@ -15,7 +16,10 @@ namespace U_Shoot.Games
     {
         protected override bool PATCH_PEB_DEBUG_FLAG { get { return false; } }
 
-        private const string ELFPATH_OPTION = "Game ELF";
+        private const string WD_105_ORI_DESC = "Halo Fireteam Raven - v1.05 - Original dump";
+        private const string WD_105_TP_DESC = "Halo Fireteam Raven - v1.05 - Teknoparrot Patched";
+
+        private const string ELFPATH_OPTION = "Game ELF [game]";
         private const string LOADEROPTIONS_OPTION = "LinuxLoader options";
 
         #region LOADER MEMORY ADDRESSES                
@@ -51,18 +55,19 @@ namespace U_Shoot.Games
 
         public Game_RtWalkingDead(GameConfig Config) : base(Config)
         {
-            string ElfPath = _GameConfig.GetStringOption(ELFPATH_OPTION + " [game]");
+            _KnownMd5Prints.Add(WD_105_TP_DESC, "5158b185b977b38749845be958caddb6");
+            _KnownMd5Prints.Add(WD_105_ORI_DESC, "6951619cd907173862c5eb337e263af5");
 
-            _GameLauncher.Set_CmdLine_Args("\"" + ElfPath + "\" " + _GameConfig.GetStringOption(LOADEROPTIONS_OPTION));            
-
-            _KnownMd5Prints.Add("Walking Dead - 01.05 - Teknoparrot Patched", "5158b185b977b38749845be958caddb6");
-            _KnownMd5Prints.Add("Walking Dead - 01.05 - Original dump", "6951619cd907173862c5eb337e263af5");
+            string GamePath = Path.GetDirectoryName(_GameConfig.GetStringOption(ELFPATH_OPTION));
+            _GameLauncher.Set_CmdLine_Args("-g \"" + GamePath + "\" " + _GameConfig.GetStringOption(LOADEROPTIONS_OPTION));
 
             if (_GameConfig.HideConsole)
             {
                 _GameLauncher.RedirectOutputsToNull = true;
                 _GameLauncher.CreateNoWindow = true;
             }
+
+            _GameLauncher.DisableDebugger = true;
         }
 
         protected override void ProcessTimerTick_Unhooked_CheckProc()
@@ -74,6 +79,7 @@ namespace U_Shoot.Games
                 if (buffer.SequenceEqual(new byte[] { 0x8B, 0x40, 0x48 }))
                 {
                     Logger.WriteLog("Walking Dead 1.05 binary detected");
+                    _TargetProcess_Md5Hash = _KnownMd5Prints[WD_105_ORI_DESC];
                 }
                 else
                 {
@@ -81,6 +87,7 @@ namespace U_Shoot.Games
                     return;
                 }
 
+                CheckMd5(_GameConfig.GetStringOption(ELFPATH_OPTION), _KnownMd5Prints);
                 ReadGameDataFromMd5Hash(GAMEDATA_FOLDER);
                 Apply_MemoryHacks();
             }
@@ -90,18 +97,11 @@ namespace U_Shoot.Games
             }
         }
 
-        #region Debugger Events
-
-        #region EXCEPTION_DEBUG_EVENT
-
-        protected override void ExceptionEvent(object sender, x86_x64_Debugger.ExceptionDebugEventArgs e)
+        protected override void Run_ProcessCreatedMd5Check()
         {
-            //No need to to anything here, U-Shoot will have to wait for the ROM to be loaded in memory to apply Memory Hacks
+            //No need to check the linuxloader.exe program
+            //Instead, ROM will be checked once loaded
         }
-
-        #endregion      
-
-        #endregion
 
         #region Screen
 

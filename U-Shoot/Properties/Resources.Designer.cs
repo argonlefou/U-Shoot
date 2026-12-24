@@ -298,6 +298,15 @@ namespace U_Shoot.Properties {
         }
         
         /// <summary>
+        ///   Recherche une chaîne localisée semblable à LinuxLoaderRawThrillsPath.
+        /// </summary>
+        internal static string DEFAULT_LINUXLOADER_RAWTHRILLS_PATH_OPTION {
+            get {
+                return ResourceManager.GetString("DEFAULT_LINUXLOADER_RAWTHRILLS_PATH_OPTION", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Recherche une chaîne localisée semblable à Pcsx2x6EmulatorPath.
         /// </summary>
         internal static string DEFAULT_PCSX2X6EMULATOR_PATH_OPTION {

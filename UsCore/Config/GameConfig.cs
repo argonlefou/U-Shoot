@@ -35,10 +35,10 @@ namespace UsCore.Config
         { get { return GetNumericOption("Resolution Height"); } }
 
         public bool Fullscreen
-        { get { return string.Equals(GetStringOption("Display Mode"), "fullscreen", System.StringComparison.OrdinalIgnoreCase); } }
+        { get { return string.Equals(GetStringOption("Display Mode"), "Fullscreen", System.StringComparison.OrdinalIgnoreCase); } }
 
         public bool Windowed
-        { get { return string.Equals(GetStringOption("Display Mode"), "windowed", System.StringComparison.OrdinalIgnoreCase); } }
+        { get { return string.Equals(GetStringOption("Display Mode"), "Windowed", System.StringComparison.OrdinalIgnoreCase); } }
 
         #endregion
 
